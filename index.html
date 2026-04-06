@@ -8,6 +8,53 @@
 <meta name="keywords" content="furnished rentals Atlanta, furnished homes Johns Creek GA, furnished rentals Peachtree City GA, short term furnished rentals Atlanta, corporate housing Atlanta, relocation housing Atlanta, temporary furnished housing Metro Atlanta, midterm rentals Atlanta, furnished rental Alpharetta, month to month furnished rental Georgia, divorce transition housing Atlanta, new construction temporary housing Atlanta">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Metro Atlanta Furnished Rentals","description":"Luxury furnished rental homes in Metro Atlanta with flexible month-to-month leases.","telephone":"770-692-4146","email":"devauxrei@gmail.com","areaServed":["Johns Creek, GA","Peachtree City, GA","Alpharetta, GA","Metro Atlanta, GA"]}
+
+// LIGHTBOX
+var lbPhotos = [];
+var lbIdx = 0;
+
+function buildGallery(propId) {
+  var thumbs = document.querySelectorAll('#' + propId + ' .th');
+  var photos = [];
+  thumbs.forEach(function(t){ photos.push(t.src); });
+  return photos;
+}
+
+function openLb(src, propId) {
+  lbPhotos = buildGallery(propId);
+  lbIdx = lbPhotos.indexOf(src);
+  if(lbIdx < 0) lbIdx = 0;
+  showLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLb() {
+  document.getElementById('lb-img').src = lbPhotos[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbPhotos.length;
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + lbPhotos.length) % lbPhotos.length;
+  showLb();
+}
+
+function lbBgClick(e) {
+  if(e.target === document.getElementById('lb')) closeLb();
+}
+
+document.addEventListener('keydown', function(e) {
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key === 'ArrowRight') lbNav(1);
+  if(e.key === 'ArrowLeft') lbNav(-1);
+  if(e.key === 'Escape') closeLb();
+});
+
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +92,12 @@ nav.scrolled{background:rgba(10,10,10,.96);backdrop-filter:blur(10px);padding:1r
 .seo-in{max-width:1100px;margin:0 auto}
 .seo .ttl{color:#fff;margin-bottom:.9rem}
 .seo-intro{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.52);max-width:560px;line-height:1.9;margin-bottom:4rem}
-.seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border:1px solid rgba(201,169,110,.18)}
-.sc{padding:2.5rem;border-right:1px solid rgba(201,169,110,.12);border-bottom:1px solid rgba(201,169,110,.12);transition:background .3s}
+.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(201,169,110,.18)}
+.sc{padding:3rem;border-right:1px solid rgba(201,169,110,.12);border-bottom:1px solid rgba(201,169,110,.12);transition:background .3s}
 .sc:hover{background:rgba(201,169,110,.05)}
-.sc-icon{font-size:1.5rem;margin-bottom:.9rem}
-.sc h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-light);margin-bottom:.6rem;font-weight:400}
-.sc p{font-size:.8rem;font-weight:300;color:rgba(255,255,255,.48);line-height:1.75}
+.sc-icon{font-size:2.5rem;margin-bottom:1.2rem}
+.sc h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-light);margin-bottom:.8rem;font-weight:400}
+.sc p{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8}
 #props{padding:7rem 2rem;background:var(--warm)}
 .ph{max-width:1100px;margin:0 auto 4rem}
 .pc{max-width:1100px;margin:0 auto 5rem;display:grid;grid-template-columns:1fr 1fr;background:#fff;box-shadow:0 4px 60px rgba(0,0,0,.08);overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .8s,transform .8s}
@@ -87,11 +134,11 @@ nav.scrolled{background:rgba(10,10,10,.96);backdrop-filter:blur(10px);padding:1r
 .btn-bdr:hover{background:var(--charcoal);color:#fff} .actions{gap:.75rem}
 .inc{background:var(--cream);padding:6rem 2rem}
 .inc-in{max-width:1100px;margin:0 auto}
-.inc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:2.5rem;margin-top:3rem}
+.inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem;margin-top:3rem}
 .ii{display:flex;flex-direction:column;gap:.7rem}
-.ii-icon{width:36px;height:36px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--gold)}
-.ii h4{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:400;color:var(--charcoal)}
-.ii p{font-size:.74rem;font-weight:300;color:#777;line-height:1.65}
+.ii-icon{width:52px;height:52px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--gold)}
+.ii h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--charcoal)}
+.ii p{font-size:.9rem;font-weight:300;color:#777;line-height:1.7}
 .rt{background:var(--black);padding:6rem 2rem;position:relative}
 .rt::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
 .rt-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
@@ -137,6 +184,20 @@ footer a{color:var(--gold);text-decoration:none}
   .nav-links{display:none}
   .pi{padding:2rem}
 }
+
+/* LIGHTBOX */
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;align-items:center;justify-content:center;flex-direction:column}
+.lb.open{display:flex}
+.lb-img{max-width:90vw;max-height:80vh;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;color:#fff;font-size:2rem;cursor:pointer;line-height:1;opacity:.7;transition:opacity .2s;background:none;border:none;font-family:sans-serif}
+.lb-close:hover{opacity:1}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:2.5rem;cursor:pointer;opacity:.6;transition:opacity .2s;background:none;border:none;padding:1rem;font-family:sans-serif}
+.lb-prev:hover,.lb-next:hover{opacity:1}
+.lb-prev{left:1rem}
+.lb-next{right:1rem}
+.lb-counter{color:rgba(255,255,255,.5);font-size:.75rem;letter-spacing:.15em;margin-top:1rem;font-family:'Jost',sans-serif}
+.th{cursor:pointer}
+.pm{cursor:pointer}
 </style>
 </head>
 <body>
@@ -189,23 +250,23 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="pc" id="p1">
     <div class="pg">
       <div class="ab">Available June 1, 2025</div>
-      <img class="pm" id="m1" src="IMG_9906.jpg" alt="Luxury furnished rental home Johns Creek GA">
+      <img class="pm" id="m1" onclick="openLb(this.src,'p1')" src="IMG_9906.jpg" alt="Luxury furnished rental home Johns Creek GA">
       <div class="gt">
-        <img class="th act" src="IMG_9906.jpg" onclick="sw('m1',this,'IMG_9906.jpg')" alt="Living room - fireplace & TV - Johns Creek furnished home">
-        <img class="th" src="IMG_9908.jpg" onclick="sw('m1',this,'IMG_9908.jpg')" alt="Living room - open plan - Johns Creek furnished home">
-        <img class="th" src="IMG_9909.jpg" onclick="sw('m1',this,'IMG_9909.jpg')" alt="Living room & kitchen view - Johns Creek furnished home">
-        <img class="th" src="IMG_9912.jpg" onclick="sw('m1',this,'IMG_9912.jpg')" alt="Full kitchen - gas stove - Johns Creek furnished home">
-        <img class="th" src="IMG_9913.jpg" onclick="sw('m1',this,'IMG_9913.jpg')" alt="Kitchen bar seating - Johns Creek furnished home">
-        <img class="th" src="IMG_9914.jpg" onclick="sw('m1',this,'IMG_9914.jpg')" alt="Kitchen open plan - Johns Creek furnished home">
-        <img class="th" src="IMG_9915.jpg" onclick="sw('m1',this,'IMG_9915.jpg')" alt="Dining area - Johns Creek furnished home">
-        <img class="th" src="IMG_9917.jpg" onclick="sw('m1',this,'IMG_9917.jpg')" alt="Bedroom 1 - Johns Creek furnished home">
-        <img class="th" src="IMG_9918.jpg" onclick="sw('m1',this,'IMG_9918.jpg')" alt="Bedroom 2 - Johns Creek furnished home">
-        <img class="th" src="IMG_9919.jpg" onclick="sw('m1',this,'IMG_9919.jpg')" alt="Bedroom 3 - Johns Creek furnished home">
-        <img class="th" src="IMG_9920.jpg" onclick="sw('m1',this,'IMG_9920.jpg')" alt="Bedroom 3 - desk workspace - Johns Creek furnished home">
-        <img class="th" src="IMG_9921.jpg" onclick="sw('m1',this,'IMG_9921.jpg')" alt="Bedroom 4 - master - Johns Creek furnished home">
-        <img class="th" src="IMG_9922.jpg" onclick="sw('m1',this,'IMG_9922.jpg')" alt="Full bathroom 1 - Johns Creek furnished home">
-        <img class="th" src="IMG_9923.jpg" onclick="sw('m1',this,'IMG_9923.jpg')" alt="Full bathroom 2 - vanity - Johns Creek furnished home">
-        <img class="th" src="IMG_9924.jpg" onclick="sw('m1',this,'IMG_9924.jpg')" alt="Full bathroom 2 - shower - Johns Creek furnished home">
+        <img class="th act" src="IMG_9906.jpg" onclick="sw('m1',this,'IMG_9906.jpg'); openLb('IMG_9906.jpg','p1')" alt="Living room - fireplace & TV - Johns Creek furnished home">
+        <img class="th" src="IMG_9908.jpg" onclick="sw('m1',this,'IMG_9908.jpg'); openLb('IMG_9908.jpg','p1')" alt="Living room - open plan - Johns Creek furnished home">
+        <img class="th" src="IMG_9909.jpg" onclick="sw('m1',this,'IMG_9909.jpg'); openLb('IMG_9909.jpg','p1')" alt="Living room & kitchen view - Johns Creek furnished home">
+        <img class="th" src="IMG_9912.jpg" onclick="sw('m1',this,'IMG_9912.jpg'); openLb('IMG_9912.jpg','p1')" alt="Full kitchen - gas stove - Johns Creek furnished home">
+        <img class="th" src="IMG_9913.jpg" onclick="sw('m1',this,'IMG_9913.jpg'); openLb('IMG_9913.jpg','p1')" alt="Kitchen bar seating - Johns Creek furnished home">
+        <img class="th" src="IMG_9914.jpg" onclick="sw('m1',this,'IMG_9914.jpg'); openLb('IMG_9914.jpg','p1')" alt="Kitchen open plan - Johns Creek furnished home">
+        <img class="th" src="IMG_9915.jpg" onclick="sw('m1',this,'IMG_9915.jpg'); openLb('IMG_9915.jpg','p1')" alt="Dining area - Johns Creek furnished home">
+        <img class="th" src="IMG_9917.jpg" onclick="sw('m1',this,'IMG_9917.jpg'); openLb('IMG_9917.jpg','p1')" alt="Bedroom 1 - Johns Creek furnished home">
+        <img class="th" src="IMG_9918.jpg" onclick="sw('m1',this,'IMG_9918.jpg'); openLb('IMG_9918.jpg','p1')" alt="Bedroom 2 - Johns Creek furnished home">
+        <img class="th" src="IMG_9919.jpg" onclick="sw('m1',this,'IMG_9919.jpg'); openLb('IMG_9919.jpg','p1')" alt="Bedroom 3 - Johns Creek furnished home">
+        <img class="th" src="IMG_9920.jpg" onclick="sw('m1',this,'IMG_9920.jpg'); openLb('IMG_9920.jpg','p1')" alt="Bedroom 3 - desk workspace - Johns Creek furnished home">
+        <img class="th" src="IMG_9921.jpg" onclick="sw('m1',this,'IMG_9921.jpg'); openLb('IMG_9921.jpg','p1')" alt="Bedroom 4 - master - Johns Creek furnished home">
+        <img class="th" src="IMG_9922.jpg" onclick="sw('m1',this,'IMG_9922.jpg'); openLb('IMG_9922.jpg','p1')" alt="Full bathroom 1 - Johns Creek furnished home">
+        <img class="th" src="IMG_9923.jpg" onclick="sw('m1',this,'IMG_9923.jpg'); openLb('IMG_9923.jpg','p1')" alt="Full bathroom 2 - vanity - Johns Creek furnished home">
+        <img class="th" src="IMG_9924.jpg" onclick="sw('m1',this,'IMG_9924.jpg'); openLb('IMG_9924.jpg','p1')" alt="Full bathroom 2 - shower - Johns Creek furnished home">
       </div>
     </div>
     <div class="pi">
@@ -245,26 +306,26 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="pc rev" id="p2">
     <div class="pg">
       <div class="ab">Available April 25, 2025</div>
-      <img class="pm" id="m2" src="ptc_living1.jpg" alt="Luxury furnished rental home Peachtree City GA - fully furnished short term rental Atlanta">
+      <img class="pm" id="m2" onclick="openLb(this.src,'p2')" src="ptc_living1.jpg" alt="Luxury furnished rental home Peachtree City GA - fully furnished short term rental Atlanta">
       <div class="gt">
-        <img class="th act" src="ptc_living1.jpg" onclick="sw('m2',this,'ptc_living1.jpg')" alt="Living room - Peachtree City furnished home">
-        <img class="th" src="ptc_living2.jpg" onclick="sw('m2',this,'ptc_living2.jpg')" alt="Living room - fireplace - Peachtree City furnished home">
-        <img class="th" src="ptc_living3.jpg" onclick="sw('m2',this,'ptc_living3.jpg')" alt="Living room - sitting area - Peachtree City furnished home">
-        <img class="th" src="ptc_living4.jpg" onclick="sw('m2',this,'ptc_living4.jpg')" alt="Living room - staircase - Peachtree City furnished home">
-        <img class="th" src="ptc_kitchen1.jpg" onclick="sw('m2',this,'ptc_kitchen1.jpg')" alt="Luxury kitchen - Peachtree City furnished home">
-        <img class="th" src="ptc_kitchen2.jpg" onclick="sw('m2',this,'ptc_kitchen2.jpg')" alt="Kitchen - island & bar seating - Peachtree City furnished home">
-        <img class="th" src="ptc_kitchen3.jpg" onclick="sw('m2',this,'ptc_kitchen3.jpg')" alt="Kitchen - open plan view - Peachtree City furnished home">
-        <img class="th" src="ptc_kitchen4.jpg" onclick="sw('m2',this,'ptc_kitchen4.jpg')" alt="Kitchen - full view - Peachtree City furnished home">
-        <img class="th" src="ptc_kitchen5.jpg" onclick="sw('m2',this,'ptc_kitchen5.jpg')" alt="Kitchen - dining view - Peachtree City furnished home">
-        <img class="th" src="ptc_coffee.jpg" onclick="sw('m2',this,'ptc_coffee.jpg')" alt="Coffee bar - Peachtree City furnished home">
-        <img class="th" src="ptc_dining.jpg" onclick="sw('m2',this,'ptc_dining.jpg')" alt="Dining area - Peachtree City furnished home">
-        <img class="th" src="ptc_bed1.jpg" onclick="sw('m2',this,'ptc_bed1.jpg')" alt="Bedroom 1 - master - Peachtree City furnished home">
-        <img class="th" src="ptc_bed2.jpg" onclick="sw('m2',this,'ptc_bed2.jpg')" alt="Bedroom 2 - Peachtree City furnished home">
-        <img class="th" src="ptc_bed3.jpg" onclick="sw('m2',this,'ptc_bed3.jpg')" alt="Bedroom 3 - Peachtree City furnished home">
-        <img class="th" src="ptc_bath1.jpg" onclick="sw('m2',this,'ptc_bath1.jpg')" alt="Full bathroom 1 - walk-in shower - Peachtree City furnished home">
-        <img class="th" src="ptc_bath2.jpg" onclick="sw('m2',this,'ptc_bath2.jpg')" alt="Full bathroom 2 - Peachtree City furnished home">
-        <img class="th" src="ptc_halfbath.jpg" onclick="sw('m2',this,'ptc_halfbath.jpg')" alt="Half bathroom - Peachtree City furnished home">
-        <img class="th" src="ptc_backyard.jpg" onclick="sw('m2',this,'ptc_backyard.jpg')" alt="Private backyard - aerial view - Peachtree City furnished home">
+        <img class="th act" src="ptc_living1.jpg" onclick="sw('m2',this,'ptc_living1.jpg'); openLb('ptc_living1.jpg','p2')" alt="Living room - Peachtree City furnished home">
+        <img class="th" src="ptc_living2.jpg" onclick="sw('m2',this,'ptc_living2.jpg'); openLb('ptc_living2.jpg','p2')" alt="Living room - fireplace - Peachtree City furnished home">
+        <img class="th" src="ptc_living3.jpg" onclick="sw('m2',this,'ptc_living3.jpg'); openLb('ptc_living3.jpg','p2')" alt="Living room - sitting area - Peachtree City furnished home">
+        <img class="th" src="ptc_living4.jpg" onclick="sw('m2',this,'ptc_living4.jpg'); openLb('ptc_living4.jpg','p2')" alt="Living room - staircase - Peachtree City furnished home">
+        <img class="th" src="ptc_kitchen1.jpg" onclick="sw('m2',this,'ptc_kitchen1.jpg'); openLb('ptc_kitchen1.jpg','p2')" alt="Luxury kitchen - Peachtree City furnished home">
+        <img class="th" src="ptc_kitchen2.jpg" onclick="sw('m2',this,'ptc_kitchen2.jpg'); openLb('ptc_kitchen2.jpg','p2')" alt="Kitchen - island & bar seating - Peachtree City furnished home">
+        <img class="th" src="ptc_kitchen3.jpg" onclick="sw('m2',this,'ptc_kitchen3.jpg'); openLb('ptc_kitchen3.jpg','p2')" alt="Kitchen - open plan view - Peachtree City furnished home">
+        <img class="th" src="ptc_kitchen4.jpg" onclick="sw('m2',this,'ptc_kitchen4.jpg'); openLb('ptc_kitchen4.jpg','p2')" alt="Kitchen - full view - Peachtree City furnished home">
+        <img class="th" src="ptc_kitchen5.jpg" onclick="sw('m2',this,'ptc_kitchen5.jpg'); openLb('ptc_kitchen5.jpg','p2')" alt="Kitchen - dining view - Peachtree City furnished home">
+        <img class="th" src="ptc_coffee.jpg" onclick="sw('m2',this,'ptc_coffee.jpg'); openLb('ptc_coffee.jpg','p2')" alt="Coffee bar - Peachtree City furnished home">
+        <img class="th" src="ptc_dining.jpg" onclick="sw('m2',this,'ptc_dining.jpg'); openLb('ptc_dining.jpg','p2')" alt="Dining area - Peachtree City furnished home">
+        <img class="th" src="ptc_bed1.jpg" onclick="sw('m2',this,'ptc_bed1.jpg'); openLb('ptc_bed1.jpg','p2')" alt="Bedroom 1 - master - Peachtree City furnished home">
+        <img class="th" src="ptc_bed2.jpg" onclick="sw('m2',this,'ptc_bed2.jpg'); openLb('ptc_bed2.jpg','p2')" alt="Bedroom 2 - Peachtree City furnished home">
+        <img class="th" src="ptc_bed3.jpg" onclick="sw('m2',this,'ptc_bed3.jpg'); openLb('ptc_bed3.jpg','p2')" alt="Bedroom 3 - Peachtree City furnished home">
+        <img class="th" src="ptc_bath1.jpg" onclick="sw('m2',this,'ptc_bath1.jpg'); openLb('ptc_bath1.jpg','p2')" alt="Full bathroom 1 - walk-in shower - Peachtree City furnished home">
+        <img class="th" src="ptc_bath2.jpg" onclick="sw('m2',this,'ptc_bath2.jpg'); openLb('ptc_bath2.jpg','p2')" alt="Full bathroom 2 - Peachtree City furnished home">
+        <img class="th" src="ptc_halfbath.jpg" onclick="sw('m2',this,'ptc_halfbath.jpg'); openLb('ptc_halfbath.jpg','p2')" alt="Half bathroom - Peachtree City furnished home">
+        <img class="th" src="ptc_backyard.jpg" onclick="sw('m2',this,'ptc_backyard.jpg'); openLb('ptc_backyard.jpg','p2')" alt="Private backyard - aerial view - Peachtree City furnished home">
       </div>
     </div>
     <div class="pi">
@@ -331,8 +392,7 @@ footer a{color:var(--gold);text-decoration:none}
       <p class="rn">Casey Devaux</p>
       <p class="rt-title">Realtor® · Sanders Real Estate · Metro Atlanta, Georgia</p>
       <div class="cr"><div class="ci">📱</div><a href="tel:7706924146">770-692-4146</a></div>
-      <div class="cr"><div class="ci">📞</div><a href="tel:6788883438">678-888-3438</a></div>
-      <div class="cr"><div class="ci">✉️</div><a href="/cdn-cgi/l/email-protection#ef8b8a998e9a979d8a86af88828e8683c18c8082"><span class="__cf_email__" data-cfemail="7f1b1a091e0a070d1a163f18121e1613511c1012">[email&#160;protected]</span></a></div>
+      <div class="cr"><div class="ci">✉️</div><a href="mailto:devauxrei@gmail.com">devauxrei&#64;gmail.com</a></div>
       
     </div>
   </div>
@@ -381,7 +441,7 @@ footer a{color:var(--gold);text-decoration:none}
     <div class="div">or reach us directly</div>
     <div class="dc">
       <a href="tel:7706924146">📱 770-692-4146</a>
-      <a href="/cdn-cgi/l/email-protection#6105041700141913040821060c00080d4f020e0c">✉️ <span class="__cf_email__" data-cfemail="4622233027333e34232f06212b272f2a6825292b">[email&#160;protected]</span></a>
+      <a href="mailto:devauxrei@gmail.com">✉️ devauxrei&#64;gmail.com</a>
     </div>
   </div>
 </section>
@@ -390,11 +450,58 @@ footer a{color:var(--gold);text-decoration:none}
   <p>
     &copy; 2025 Metro Atlanta Furnished Rentals &middot; Devaux REI LLC<br>
     Managed by Casey Devaux, Licensed Realtor&reg; &middot; Sanders Real Estate &middot; Georgia<br>
-    <a href="/cdn-cgi/l/email-protection#ea8e8f9c8b9f92988f83aa8d878b8386c4898587"><span class="__cf_email__" data-cfemail="adc9c8dbccd8d5dfc8c4edcac0ccc4c183cec2c0">[email&#160;protected]</span></a> &middot; <a href="tel:7706924146">770-692-4146</a>
+    <a href="mailto:devauxrei@gmail.com">devauxrei&#64;gmail.com</a> &middot; <a href="tel:7706924146">770-692-4146</a>
   </p>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+// LIGHTBOX
+var lbPhotos = [];
+var lbIdx = 0;
+
+function buildGallery(propId) {
+  var thumbs = document.querySelectorAll('#' + propId + ' .th');
+  var photos = [];
+  thumbs.forEach(function(t){ photos.push(t.src); });
+  return photos;
+}
+
+function openLb(src, propId) {
+  lbPhotos = buildGallery(propId);
+  lbIdx = lbPhotos.indexOf(src);
+  if(lbIdx < 0) lbIdx = 0;
+  showLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLb() {
+  document.getElementById('lb-img').src = lbPhotos[lbIdx];
+  document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbPhotos.length;
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIdx = (lbIdx + dir + lbPhotos.length) % lbPhotos.length;
+  showLb();
+}
+
+function lbBgClick(e) {
+  if(e.target === document.getElementById('lb')) closeLb();
+}
+
+document.addEventListener('keydown', function(e) {
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key === 'ArrowRight') lbNav(1);
+  if(e.key === 'ArrowLeft') lbNav(-1);
+  if(e.key === 'Escape') closeLb();
+});
+
+</script><script>
 window.addEventListener('scroll',()=>{
   document.getElementById('nb').classList.toggle('scrolled',scrollY>60);
 });
